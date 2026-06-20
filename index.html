@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563eb">
+    <title>AL-SAT | Türkmenistanyň Söwda Platformasy</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+
+        body.dark-mode {
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg-main: #0f172a;
+            --bg-surface: #1e293b;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            padding-bottom: 80px;
+        }
+        /* Header */
+        .app-header {
+            background: var(--bg-surface);
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        /* Stats */
+        .stats-card {
+            background: var(--bg-surface);
+            margin: 16px;
+            border-radius: var(--radius);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 6px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Clock */
+        .clock-widget {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            margin: 0 16px 16px;
+            border-radius: var(--radius);
+            padding: 20px;
+            color: white;            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .clock-time {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .clock-date {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Slider */
+        .slider-container {
+            margin: 0 16px 16px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            height: 200px;
+            background: var(--bg-surface);
+            box-shadow: var(--shadow);
+        }
+
+        .slider-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);            padding: 20px;
+            color: white;
+        }
+
+        .slide-overlay h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .slider-btn.prev { left: 12px; }
+        .slider-btn.next { right: 12px; }
+
+        /* Categories */
+        .section-title {
+            padding: 16px 16px 12px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 0 16px 16px;
+            scrollbar-width: none;
+        }
+
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            padding: 12px 24px;            background: var(--bg-surface);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .category-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Products */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px 12px;
+        }
+
+        .products-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .products-count {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 16px 16px;
+        }
+
+        .product-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-card:active {
+            transform: scale(0.97);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: var(--bg-main);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            color: var(--success);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .product-seller {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-surface);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));            border-top: 1px solid var(--border);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            inset: 0;            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            background: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Profile */
+        .profile-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            border: 4px solid white;
+            box-shadow: var(--shadow-lg);
+            position: relative;            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar .camera-icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .profile-role {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 4px 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .profile-menu {
+            background: var(--bg-surface);
+            margin: 16px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .profile-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-menu-item:active {
+            background: var(--bg-main);
+        }
+
+        .profile-menu-item i {
+            margin-right: 12px;
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .profile-menu-item span {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .profile-menu-item.danger i, .profile-menu-item.danger span {
+            color: var(--danger);
+        }
+
+        .profile-menu-item.admin i, .profile-menu-item.admin span {
+            color: var(--warning);
+            font-weight: 800;
+        }
+
+        /* Chat */
+        .chat-container {
+            padding: 16px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-bottom: 80px;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 12px 16px;            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.4;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.bot {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message .time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 12px;
+            gap: 10px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border);
+            position: fixed;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            outline: none;
+            background: var(--bg-main);            color: var(--text-main);
+        }
+
+        /* Admin Panel */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .admin-stat-card {
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .admin-stat-num {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .admin-stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .admin-section {
+            margin-bottom: 24px;
+        }
+
+        .admin-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg-main);            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .admin-list-info {
+            flex: 1;
+        }
+
+        .admin-list-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .admin-list-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .admin-list-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .admin-list-actions .btn {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Comments */
+        .comments-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comments-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .comment-item {
+            padding: 12px;
+            background: var(--bg-main);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .comment-input-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            outline: none;
+            background: var(--bg-surface);
+            color: var(--text-main);
+        }
+
+        .comment-send {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;        }
+
+        /* Image Upload */
+        .image-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-sm);
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--bg-main);
+            transition: all 0.3s;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .image-upload-area i {
+            font-size: 48px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .image-upload-area .text {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .image-upload-area .hint {
+            color: var(--primary);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .image-preview {
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .image-preview img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .image-preview .remove-btn {
+            position: absolute;
+            top: 8px;            right: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            z-index: 3000;
+            display: none;
+            animation: slideUp 0.3s;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;            border: 4px solid var(--primary-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Online Users */
+        .online-users {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Product Detail Modal */
+        .product-modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-modal-header {
+            position: relative;
+        }
+
+        .product-modal-close {
+            position: absolute;            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .product-tag {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-tag.category {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .product-tag.location {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {            .stats-card {
+                grid-template-columns: repeat(3, 1fr);
+                padding: 16px;
+            }
+            
+            .stat-value {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .clock-time {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-top">
+            <div>
+                <div class="logo" data-i18n="logo">AL-SAT</div>
+                <div class="logo-subtitle" data-i18n="subtitle">SÖWDA PLATFORMASY</div>
+            </div>
+            <div class="header-actions">
+                <div class="online-users">
+                    <div class="online-dot"></div>
+                    <span id="onlineCount">0</span>
+                </div>
+                <button class="icon-btn" onclick="toggleLang()">
+                    <span id="langBtn">TK</span>
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <i class="material-icons-round" id="themeIcon">dark_mode</i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="pageHome" class="page active">
+        <!-- Stats -->
+        <div class="stats-card">
+            <div class="stat-item">
+                <i class="material-icons-round stat-icon">people</i>
+                <div class="stat-value" id="statMembers">0</div>
+                <div class="stat-label" data-i18n="members">Agzalar</div>
+            </div>
+            <div class="stat-item">                <i class="material-icons-round stat-icon">visibility</i>
+                <div class="stat-value" id="statOnline">0</div>
+                <div class="stat-label" data-i18n="online">Onlaýn</div>
+            </div>
+            <div class="stat-item">
+                <i class="material-icons-round stat-icon">storefront</i>
+                <div class="stat-value" id="statProducts">0</div>
+                <div class="stat-label" data-i18n="products">Harytlar</div>
+            </div>
+        </div>
+
+        <!-- Clock -->
+        <div class="clock-widget">
+            <div class="clock-time" id="clockTime">00:00:00</div>
+            <div class="clock-date" id="clockDate">---</div>
+        </div>
+
+        <!-- Slider (5 Banners) -->
+        <div class="slider-container">
+            <button class="slider-btn prev" onclick="moveSlider(-1)">
+                <i class="material-icons-round">chevron_left</i>
+            </button>
+            <div class="slider-track" id="sliderTrack"></div>
+            <button class="slider-btn next" onclick="moveSlider(1)">
+                <i class="material-icons-round">chevron_right</i>
+            </button>
+        </div>
+
+        <!-- Categories -->
+        <div class="section-title" data-i18n="categories">Kategoriýalar</div>
+        <div class="categories-scroll" id="categoriesContainer">
+            <div class="category-chip active" onclick="filterCategory('Ählisi', this)" data-i18n="all">Ählisi</div>
+            <div class="category-chip" onclick="filterCategory('Telefon', this)">Telefon</div>
+            <div class="category-chip" onclick="filterCategory('Telewizor', this)">Telewizor</div>
+            <div class="category-chip" onclick="filterCategory('Mebeller', this)">Mebeller</div>
+            <div class="category-chip" onclick="filterCategory('Egin eşikler', this)" data-i18n="clothes">Egin eşikler</div>
+            <div class="category-chip" onclick="filterCategory('Gurluşyk', this)">Gurluşyk</div>
+            <div class="category-chip" onclick="filterCategory('Hojalyk', this)">Hojalyk</div>
+            <div class="category-chip" onclick="filterCategory('Awtoulag', this)">Awtoulag</div>
+        </div>
+
+        <!-- Products -->
+        <div class="products-header">
+            <h2 data-i18n="products">Harytlar</h2>
+            <div class="products-count" id="productCount">0 sany</div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+    <!-- SEARCH PAGE -->
+    <div id="pageSearch" class="page">
+        <div style="padding:16px;">
+            <input type="text" id="searchInput" placeholder="Haryt gözle..." class="form-input" oninput="searchProducts()">
+        </div>
+        <div class="products-grid" id="searchGrid"></div>
+    </div>
+
+    <!-- ADD PRODUCT PAGE -->
+    <div id="pageAdd" class="page">
+        <div class="section-title" data-i18n="addProduct">Haryt Goş</div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label class="form-label" data-i18n="productName">Harydyň Ady</label>
+                <input type="text" class="form-input" id="addTitle" placeholder="Mysal: iPhone 15 Pro">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="price">Bahasy (TMT)</label>
+                <input type="number" class="form-input" id="addPrice" placeholder="5000">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="category">Kategoriýa</label>
+                <select class="form-select" id="addCategory">
+                    <option>Telefon</option>
+                    <option>Telewizor</option>
+                    <option>Mebeller</option>
+                    <option>Egin eşikler</option>
+                    <option>Gurluşyk</option>
+                    <option>Hojalyk</option>
+                    <option>Awtoulag</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="location">Ýerleşýän Ýeri</label>
+                <input type="text" class="form-input" id="addLocation" placeholder="Aşgabat">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="phone">Telefon</label>
+                <input type="tel" class="form-input" id="addPhone" placeholder="+993 6X XXX-XX-XX">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="description">Düşündiriş</label>
+                <textarea class="form-textarea" id="addDescription" placeholder="Haryt barada maglumat..."></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="image">Surat (Galereýadan)</label>
+                <div class="image-upload-area" onclick="document.getElementById('productImageInput').click()">
+                    <i class="material-icons-round">add_photo_alternate</i>
+                    <div class="text" data-i18n="chooseImage">Surat saýla</div>                    <div class="hint">(Max 2MB)</div>
+                </div>
+                <input type="file" id="productImageInput" accept="image/*" style="display:none;" onchange="uploadProductImage(event)">
+                <div class="image-preview" id="imagePreview" style="display:none;">
+                    <img id="previewImg" src="" alt="">
+                    <button class="remove-btn" onclick="removeProductImage()">
+                        <i class="material-icons-round">close</i>
+                    </button>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="submitProduct()">
+                <i class="material-icons-round">add</i> <span data-i18n="addProduct">Haryt Goş</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="pageCart" class="page">
+        <div class="section-title" data-i18n="myCart">Sebedim</div>
+        <div class="products-grid" id="cartGrid"></div>
+        <div class="empty-state" id="cartEmpty" style="display:none;">
+            <i class="material-icons-round">shopping_cart</i>
+            <p data-i18n="cartEmpty">Sebediňiz boş</p>
+        </div>
+        <div id="cartTotal" style="padding:16px;background:var(--bg-surface);border-top:1px solid var(--border);position:fixed;bottom:60px;left:0;right:0;display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;">
+                <span>Jemi:</span>
+                <span style="color:var(--success);" id="cartTotalAmount">0 TMT</span>
+            </div>
+            <button class="btn btn-success" style="margin-top:12px;" onclick="checkout()">
+                <i class="material-icons-round">check</i> Sargyt Et
+            </button>
+        </div>
+    </div>
+
+    <!-- CHAT PAGE -->
+    <div id="pageChat" class="page">
+        <div style="padding:16px;background:var(--bg-surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <i class="material-icons-round" style="color:var(--success);">support_agent</i>
+                <span style="font-weight:700;" data-i18n="support">Goldaw</span>
+            </div>
+            <div class="online-users">
+                <div class="online-dot"></div>
+                <span data-i18n="online">Onlaýn</span>
+            </div>
+        </div>
+        <div class="chat-container" id="chatContainer"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Hat ýazyň..." onkeypress="if(event.key==='Enter')sendChat()">            <button onclick="sendChat()" style="width:44px;height:44px;border-radius:50%;background:var(--primary);color:white;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <i class="material-icons-round">send</i>
+            </button>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="pageProfile" class="page">
+        <div id="profileContent"></div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div id="pageAdmin" class="page">
+        <div class="section-title" style="color:var(--warning);">
+            <i class="material-icons-round">admin_panel_settings</i> Admin Paneli
+        </div>
+        <div class="modal-body">
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-num" id="adminTotalUsers">0</div>
+                    <div class="admin-stat-label">Jemi Ulanyjy</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-num" id="adminTotalProducts">0</div>
+                    <div class="admin-stat-label">Jemi Haryt</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-num" id="adminPendingProducts">0</div>
+                    <div class="admin-stat-label">Tassyklamaly</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-num" id="adminOnlineUsers">0</div>
+                    <div class="admin-stat-label">Onlaýn</div>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>📊 Tassyklanmadyk Harytlar</h3>
+                <div id="adminPendingList"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>👥 Ulanyjylar</h3>
+                <div id="adminUsersList"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🖼️ Bannerler (5 sany)</h3>
+                <div id="adminBannersList"></div>
+                <button class="btn btn-primary" onclick="document.getElementById('bannerInput').click()" style="margin-top:12px;">                    <i class="material-icons-round">add</i> Täze Banner Goş
+                </button>
+                <input type="file" id="bannerInput" accept="image/*" style="display:none;" onchange="uploadBanner(event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="authTitle">Giriş</div>
+                <button class="modal-close" onclick="closeModal('authModal')">
+                    <i class="material-icons-round">close</i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="yourName">Adyňyz</label>
+                    <input type="text" class="form-input" id="authName" placeholder="Adyňyz">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="authEmail" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="password">Parol</label>
+                    <input type="password" class="form-input" id="authPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="phone">Telefon</label>
+                    <input type="tel" class="form-input" id="authPhone" placeholder="+993 6X XXX-XX-XX">
+                </div>
+                <button class="btn btn-primary" id="authBtn" onclick="handleAuth()">
+                    <i class="material-icons-round">login</i> Giriş
+                </button>
+                <p style="text-align:center;margin-top:16px;font-size:14px;color:var(--text-muted);cursor:pointer;" onclick="toggleAuthMode()" id="authSwitchText">
+                    Hasabyňyz ýokmy? <b style="color:var(--primary);">Agza bol</b>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-content" style="max-width:500px;">
+            <div class="product-modal-header">
+                <img id="pmImage" src="" class="product-modal-image" alt="">
+                <button class="product-modal-close" onclick="closeModal('productModal')">
+                    <i class="material-icons-round">close</i>                </button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;">
+                    <h2 id="pmTitle" style="font-size:24px;font-weight:800;flex:1;"></h2>
+                    <div id="pmPrice" style="font-size:24px;font-weight:800;color:var(--success);"></div>
+                </div>
+                <div class="product-tags" id="pmTags"></div>
+                <p id="pmDescription" style="color:var(--text-muted);margin-bottom:16px;line-height:1.6;"></p>
+                <div class="product-actions">
+                    <button class="btn btn-primary" onclick="addToCartCurrent()">
+                        <i class="material-icons-round">shopping_bag</i> <span data-i18n="addToCart">Sebede Goş</span>
+                    </button>
+                    <button class="btn btn-success" onclick="contactSeller()">
+                        <i class="material-icons-round">chat</i> Ýaz
+                    </button>
+                </div>
+                
+                <!-- Comments -->
+                <div class="comments-section">
+                    <h3 data-i18n="comments">Komentariýalar (<span id="commentsCount">0</span>)</h3>
+                    <div id="commentsList"></div>
+                    <div class="comment-input-row">
+                        <input type="text" class="comment-input" id="commentInput" placeholder="Pikir ýazyň..." onkeypress="if(event.key==='Enter')submitComment()">
+                        <button class="comment-send" onclick="submitComment()">
+                            <i class="material-icons-round">send</i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Bottom Navigation (6 items) -->
+    <nav class="bottom-nav" id="bottomNav">
+        <div class="nav-item active" onclick="showPage('home', this)">
+            <i class="material-icons-round">home</i>
+            <span data-i18n="home">Baş</span>
+        </div>
+        <div class="nav-item" onclick="showPage('search', this)">
+            <i class="material-icons-round">search</i>
+            <span data-i18n="search">Gözleg</span>
+        </div>
+        <div class="nav-item" id="navAdd" style="display:none;" onclick="showPage('add', this)">
+            <i class="material-icons-round">add_circle</i>
+            <span data-i18n="add">Goş</span>
+        </div>        <div class="nav-item" id="navCart" style="display:none;" onclick="showPage('cart', this)">
+            <i class="material-icons-round">shopping_bag</i>
+            <span data-i18n="cart">Sebet</span>
+        </div>
+        <div class="nav-item" id="navChat" style="display:none;" onclick="showPage('chat', this)">
+            <i class="material-icons-round">chat</i>
+            <span data-i18n="chat">Çat</span>
+        </div>
+        <div class="nav-item" onclick="showPage('profile', this)">
+            <i class="material-icons-round">account_circle</i>
+            <span data-i18n="profile">Profil</span>
+        </div>
+    </nav>
+
+    <script>
+        // ============================================
+        // 📚 TRANSLATIONS (3 DIL)
+        // ============================================
+        const i18n = {
+            tk: {
+                logo: 'AL-SAT',
+                subtitle: 'SÖWDA PLATFORMASY',
+                members: 'Agzalar',
+                online: 'Onlaýn',
+                products: 'Harytlar',
+                categories: 'Kategoriýalar',
+                all: 'Ählisi',
+                clothes: 'Egin eşikler',
+                addProduct: 'Haryt Goş',
+                productName: 'Harydyň Ady',
+                price: 'Bahasy (TMT)',
+                category: 'Kategoriýa',
+                location: 'Ýerleşýän Ýeri',
+                phone: 'Telefon',
+                description: 'Düşündiriş',
+                image: 'Surat',
+                chooseImage: 'Surat saýla',
+                myCart: 'Sebedim',
+                cartEmpty: 'Sebediňiz boş',
+                support: 'Goldaw',
+                home: 'Baş',
+                search: 'Gözleg',
+                add: 'Goş',
+                cart: 'Sebet',
+                chat: 'Çat',
+                profile: 'Profil',
+                yourName: 'Adyňyz',
+                password: 'Parol',
+                login: 'Giriş',
+                register: 'Agza bol',                addToCart: 'Sebede Goş',
+                comments: 'Komentariýalar',
+                checkout: 'Sargyt Et',
+                total: 'Jemi',
+                pending: 'Tassyklamaly',
+                approve: 'Tassykla',
+                reject: 'Ret et',
+                delete: 'Poz',
+                edit: 'Üýtget',
+                save: 'Sakla',
+                cancel: 'Ýatyr',
+                success: 'Üstünlik!',
+                error: 'Ýalňyşlyk',
+                loginSuccess: '✅ Giriş edildi!',
+                registerSuccess: '✅ Hasap döredildi!',
+                productAdded: '✅ Haryt goşuldy!',
+                commentAdded: '✅ Komentariýa goşuldy!',
+                fillAll: '❌ Ähli meýdanlary dolduryň!',
+                loginFirst: '❌ Ilki bilen giriň!',
+                noProducts: 'Haryt tapylmady',
+                noComments: 'Komentariýa ýok',
+                botGreeting: 'Salam! AL-SAT-a hoş geldiňiz! Size nähili kömek edip bilerin? 😊',
+                botHelp: 'Size nähili kömek edip bilerin? 😊',
+                botProduct: 'Harytlarymyz baş sahypada! Gözleg ulanyp bilersiňiz 🛍️',
+                botPrice: 'Bahalar harydyň sahypasynda görkezilýär 💰',
+                botThanks: 'Sag boluň! Başga soragyňyz barmy? 👍',
+                botDefault: 'Düşünmedim. "salam", "haryt", "baha", "sag bol" ýazyp görüň 🤖'
+            },
+            ru: {
+                logo: 'AL-SAT',
+                subtitle: 'ТОРГОВАЯ ПЛАТФОРМА',
+                members: 'Участники',
+                online: 'Онлайн',
+                products: 'Товары',
+                categories: 'Категории',
+                all: 'Все',
+                clothes: 'Одежда',
+                addProduct: 'Добавить товар',
+                productName: 'Название товара',
+                price: 'Цена (TMT)',
+                category: 'Категория',
+                location: 'Местоположение',
+                phone: 'Телефон',
+                description: 'Описание',
+                image: 'Изображение',
+                chooseImage: 'Выбрать изображение',
+                myCart: 'Моя корзина',
+                cartEmpty: 'Корзина пуста',
+                support: 'Поддержка',
+                home: 'Главная',                search: 'Поиск',
+                add: 'Добавить',
+                cart: 'Корзина',
+                chat: 'Чат',
+                profile: 'Профиль',
+                yourName: 'Ваше имя',
+                password: 'Пароль',
+                login: 'Войти',
+                register: 'Регистрация',
+                addToCart: 'В корзину',
+                comments: 'Комментарии',
+                checkout: 'Заказать',
+                total: 'Итого',
+                pending: 'На модерации',
+                approve: 'Одобрить',
+                reject: 'Отклонить',
+                delete: 'Удалить',
+                edit: 'Изменить',
+                save: 'Сохранить',
+                cancel: 'Отмена',
+                success: 'Успешно!',
+                error: 'Ошибка',
+                loginSuccess: '✅ Вход выполнен!',
+                registerSuccess: '✅ Аккаунт создан!',
+                productAdded: '✅ Товар добавлен!',
+                commentAdded: '✅ Комментарий добавлен!',
+                fillAll: '❌ Заполните все поля!',
+                loginFirst: '❌ Сначала войдите!',
+                noProducts: 'Товары не найдены',
+                noComments: 'Нет комментариев',
+                botGreeting: 'Привет! Добро пожаловать в AL-SAT! Чем могу помочь? 😊',
+                botHelp: 'Привет! Чем могу помочь? 😊',
+                botProduct: 'Все товары на главной! Используйте поиск 🛍️',
+                botPrice: 'Цены указаны на странице товара 💰',
+                botThanks: 'Спасибо! Есть ещё вопросы? 👍',
+                botDefault: 'Не понял. Попробуйте: "привет", "товар", "цена", "спасибо" 🤖'
+            },
+            en: {
+                logo: 'AL-SAT',
+                subtitle: 'TRADE PLATFORM',
+                members: 'Members',
+                online: 'Online',
+                products: 'Products',
+                categories: 'Categories',
+                all: 'All',
+                clothes: 'Clothes',
+                addProduct: 'Add Product',
+                productName: 'Product Name',
+                price: 'Price (TMT)',
+                category: 'Category',                location: 'Location',
+                phone: 'Phone',
+                description: 'Description',
+                image: 'Image',
+                chooseImage: 'Choose image',
+                myCart: 'My Cart',
+                cartEmpty: 'Your cart is empty',
+                support: 'Support',
+                home: 'Home',
+                search: 'Search',
+                add: 'Add',
+                cart: 'Cart',
+                chat: 'Chat',
+                profile: 'Profile',
+                yourName: 'Your Name',
+                password: 'Password',
+                login: 'Login',
+                register: 'Register',
+                addToCart: 'Add to Cart',
+                comments: 'Comments',
+                checkout: 'Checkout',
+                total: 'Total',
+                pending: 'Pending',
+                approve: 'Approve',
+                reject: 'Reject',
+                delete: 'Delete',
+                edit: 'Edit',
+                save: 'Save',
+                cancel: 'Cancel',
+                success: 'Success!',
+                error: 'Error',
+                loginSuccess: '✅ Login successful!',
+                registerSuccess: '✅ Account created!',
+                productAdded: '✅ Product added!',
+                commentAdded: '✅ Comment added!',
+                fillAll: '❌ Fill all fields!',
+                loginFirst: '❌ Please login first!',
+                noProducts: 'No products found',
+                noComments: 'No comments',
+                botGreeting: 'Hello! Welcome to AL-SAT! How can I help you? 😊',
+                botHelp: 'Hello! How can I help you? 😊',
+                botProduct: 'All products on the home page! Use search 🛍️',
+                botPrice: 'Prices are shown on the product page 💰',
+                botThanks: 'Thank you! Any other questions? 👍',
+                botDefault: 'I didn\'t understand. Try: "hello", "product", "price", "thank" 🤖'
+            }
+        };
+
+        let currentLang = localStorage.getItem('alsat_lang') || 'tk';
+        function t(key) {
+            return i18n[currentLang][key] || i18n['tk'][key] || key;
+        }
+
+        function toggleLang() {
+            const langs = ['tk', 'ru', 'en'];
+            const idx = langs.indexOf(currentLang);
+            currentLang = langs[(idx + 1) % langs.length];
+            localStorage.setItem('alsat_lang', currentLang);
+            document.getElementById('langBtn').textContent = currentLang.toUpperCase();
+            applyTranslations();
+            renderProfile();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t(key)) el.textContent = t(key);
+            });
+            document.getElementById('searchInput').placeholder = currentLang === 'tk' ? 'Haryt gözle...' : currentLang === 'ru' ? 'Поиск товара...' : 'Search product...';
+            document.getElementById('chatInput').placeholder = currentLang === 'tk' ? 'Hat ýazyň...' : currentLang === 'ru' ? 'Написать...' : 'Type...';
+        }
+
+        // ============================================
+        // 💾 DATA MANAGEMENT (LOCALSTORAGE)
+        // ============================================
+        let db = {
+            users: [
+                {id: 1, name: 'Admin', email: 'admin@alsat.tm', password: 'admin123', phone: '+99365000000', role: 'admin', avatar: null},
+                {id: 2, name: 'Müşderi', email: 'musteri@alsat.tm', password: '123456', phone: '+99365111111', role: 'user', avatar: null}
+            ],
+            products: [
+                {id: 1, title: 'iPhone 15 Pro', price: '5000', category: 'Telefon', location: 'Aşgabat', phone: '+99365000000', description: 'Täze iPhone 15 Pro, 256GB', image: 'https://picsum.photos/300/300?random=1', user_id: 1, approved: true, addedBy: 'Admin', comments: []},
+                {id: 2, title: 'Samsung TV 55"', price: '3500', category: 'Telewizor', location: 'Türkmenabat', phone: '+99365222222', description: '55 dýuým, 4K, Smart TV', image: 'https://picsum.photos/300/300?random=2', user_id: 2, approved: true, addedBy: 'Müşderi', comments: []}
+            ],
+            banners: [
+                {imageUrl: 'https://picsum.photos/600/300?random=10', title: 'AL-SAT - Iň arzan bahalar! #1'},
+                {imageUrl: 'https://picsum.photos/600/300?random=11', title: 'AL-SAT - Iň arzan bahalar! #2'},
+                {imageUrl: 'https://picsum.photos/600/300?random=12', title: 'AL-SAT - Iň arzan bahalar! #3'},
+                {imageUrl: 'https://picsum.photos/600/300?random=13', title: 'AL-SAT - Iň arzan bahalar! #4'},
+                {imageUrl: 'https://picsum.photos/600/300?random=14', title: 'AL-SAT - Iň arzan bahalar! #5'}
+            ],
+            cart: [],
+            comments: []
+        };
+
+        let currentUser = null;
+        let isLoginMode = false;
+        let currentCategory = 'Ählisi';
+        let selectedProduct = null;        let sliderIndex = 0;
+        let currentProductImage = null;
+        let onlineUsers = 1;
+
+        // Load from localStorage
+        function loadFromStorage() {
+            const saved = localStorage.getItem('alsat_db');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                db = {...db, ...parsed};
+            }
+            
+            const savedUser = localStorage.getItem('alsat_current_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('alsat_db', JSON.stringify({
+                users: db.users,
+                products: db.products,
+                banners: db.banners,
+                cart: db.cart
+            }));
+        }
+
+        // ============================================
+        // 🕐 CLOCK & ONLINE USERS
+        // ============================================
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString(currentLang === 'tk' ? 'tk-TM' : currentLang === 'ru' ? 'ru-RU' : 'en-US');
+            const dateStr = now.toLocaleDateString(currentLang === 'tk' ? 'tk-TM' : currentLang === 'ru' ? 'ru-RU' : 'en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.getElementById('clockTime').textContent = timeStr;
+            document.getElementById('clockDate').textContent = dateStr;
+        }
+
+        function updateOnlineUsers() {
+            // Simulate online users
+            onlineUsers = Math.floor(Math.random() * 20) + 5;
+            document.getElementById('onlineCount').textContent = onlineUsers;
+            document.getElementById('statOnline').textContent = onlineUsers;
+            document.getElementById('adminOnlineUsers').textContent = onlineUsers;        }
+
+        setInterval(updateClock, 1000);
+        setInterval(updateOnlineUsers, 10000);
+
+        // ============================================
+        // 🖼️ IMAGE UPLOAD (BASE64)
+        // ============================================
+        function uploadProductImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                showToast(t('error') + ' - 2MB-dan uly!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentProductImage = e.target.result;
+                document.getElementById('previewImg').src = currentProductImage;
+                document.getElementById('imagePreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeProductImage() {
+            currentProductImage = null;
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('productImageInput').value = '';
+        }
+
+        function uploadProfilePicture(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                showToast(t('error') + ' - 2MB-dan uly!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                currentUser.avatar = base64;
+                localStorage.setItem('alsat_current_user', JSON.stringify(currentUser));
+                
+                // Update in users array
+                const userIndex = db.users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {                    db.users[userIndex].avatar = base64;
+                    saveToStorage();
+                }
+                
+                renderProfile();
+                showToast(t('success'));
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadBanner(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 2 * 1024 * 1024) {
+                showToast(t('error') + ' - 2MB-dan uly!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                const title = prompt(currentLang === 'tk' ? 'Banneriň ady:' : currentLang === 'ru' ? 'Название баннера:' : 'Banner title:');
+                
+                if (title) {
+                    if (db.banners.length >= 5) {
+                        db.banners.shift(); // Remove oldest
+                    }
+                    db.banners.push({imageUrl: base64, title: title});
+                    saveToStorage();
+                    renderSlider();
+                    renderAdminBanners();
+                    showToast(t('success'));
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ============================================
+        // 🔐 AUTHENTICATION
+        // ============================================
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').textContent = isLoginMode ? t('login') : t('register');
+            document.getElementById('authBtn').innerHTML = `<i class="material-icons-round">${isLoginMode ? 'login' : 'person_add'}</i> ${isLoginMode ? t('login') : t('register')}`;
+            document.getElementById('authName').parentElement.style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authPhone').parentElement.style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authSwitchText').innerHTML = isLoginMode 
+                ? (currentLang === 'tk' ? 'Hasabyňyz ýokmy? <b style="color:var(--primary);">Agza bol</b>' : currentLang === 'ru' ? 'Нет аккаунта? <b style="color:var(--primary);">Регистрация</b>' : 'No account? <b style="color:var(--primary);">Register</b>')
+                : (currentLang === 'tk' ? 'Hasabyňyz barmy? <b style="color:var(--primary);">Giriş</b>' : currentLang === 'ru' ? 'Есть аккаунт? <b style="color:var(--primary);">Вход</b>' : 'Have account? <b style="color:var(--primary);">Login</b>');        }
+
+        function handleAuth() {
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value.trim();
+            const name = document.getElementById('authName').value.trim();
+            const phone = document.getElementById('authPhone').value.trim();
+            
+            if (!email || !password) {
+                showToast(t('fillAll'));
+                return;
+            }
+            
+            if (!isLoginMode && !name) {
+                showToast(t('fillAll'));
+                return;
+            }
+            
+            if (isLoginMode) {
+                // LOGIN
+                const user = db.users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('alsat_current_user', JSON.stringify(user));
+                    showToast(t('loginSuccess'));
+                    closeModal('authModal');
+                    onAuthSuccess();
+                } else {
+                    showToast(currentLang === 'tk' ? '❌ Nädogry email ýa-da parol!' : currentLang === 'ru' ? '❌ Неверный email или пароль!' : '❌ Invalid email or password!');
+                }
+            } else {
+                // REGISTER
+                if (db.users.find(u => u.email === email)) {
+                    showToast(currentLang === 'tk' ? '❌ Bu email eýýäm ulanylýar!' : currentLang === 'ru' ? '❌ Этот email уже используется!' : '❌ Email already in use!');
+                    return;
+                }
+                
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    phone: phone,
+                    role: 'user',
+                    avatar: null
+                };
+                
+                db.users.push(newUser);
+                saveToStorage();
+                currentUser = newUser;                localStorage.setItem('alsat_current_user', JSON.stringify(newUser));
+                showToast(t('registerSuccess'));
+                closeModal('authModal');
+                onAuthSuccess();
+            }
+        }
+
+        function onAuthSuccess() {
+            document.getElementById('navAdd').style.display = 'flex';
+            document.getElementById('navCart').style.display = 'flex';
+            document.getElementById('navChat').style.display = 'flex';
+            renderProfile();
+            updateStats();
+        }
+
+        function logout() {
+            if (confirm(currentLang === 'tk' ? 'Çykmak isleýärsiňizmi?' : currentLang === 'ru' ? 'Выйти?' : 'Logout?')) {
+                currentUser = null;
+                localStorage.removeItem('alsat_current_user');
+                document.getElementById('navAdd').style.display = 'none';
+                document.getElementById('navCart').style.display = 'none';
+                document.getElementById('navChat').style.display = 'none';
+                renderProfile();
+                showPage('home', document.querySelector('.nav-item'));
+                showToast('👋');
+            }
+        }
+
+        // ============================================
+        // 🛍️ PRODUCTS
+        // ============================================
+        function submitProduct() {
+            if (!currentUser) {
+                showToast(t('loginFirst'));
+                return;
+            }
+            
+            const title = document.getElementById('addTitle').value.trim();
+            const price = document.getElementById('addPrice').value.trim();
+            const category = document.getElementById('addCategory').value;
+            const location = document.getElementById('addLocation').value.trim();
+            const phone = document.getElementById('addPhone').value.trim();
+            const description = document.getElementById('addDescription').value.trim();
+            
+            if (!title || !price || !location || !phone) {
+                showToast(t('fillAll'));
+                return;
+            }
+            
+            const newProduct = {                id: Date.now(),
+                title,
+                price,
+                category,
+                location,
+                phone,
+                description,
+                image: currentProductImage || 'https://via.placeholder.com/300',
+                user_id: currentUser.id,
+                addedBy: currentUser.name,
+                approved: currentUser.role === 'admin',
+                comments: []
+            };
+            
+            db.products.push(newProduct);
+            saveToStorage();
+            
+            showToast(t('productAdded'));
+            
+            // Reset form
+            document.getElementById('addTitle').value = '';
+            document.getElementById('addPrice').value = '';
+            document.getElementById('addLocation').value = '';
+            document.getElementById('addPhone').value = '';
+            document.getElementById('addDescription').value = '';
+            removeProductImage();
+            
+            renderProducts();
+            updateStats();
+            showPage('home', document.querySelector('.nav-item'));
+        }
+
+        function renderProducts(list = null) {
+            const grid = document.getElementById('productsGrid');
+            const allProducts = db.products.filter(p => p.approved !== false);
+            const displayList = list || (currentCategory === 'Ählisi' ? allProducts : allProducts.filter(p => p.category === currentCategory));
+            
+            document.getElementById('productCount').textContent = displayList.length + ' ' + (currentLang === 'tk' ? 'sany' : currentLang === 'ru' ? 'шт' : 'items');
+            document.getElementById('statProducts').textContent = allProducts.length;
+            
+            if (displayList.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="material-icons-round">inventory_2</i><p>${t('noProducts')}</p></div>`;
+                return;
+            }
+            
+            grid.innerHTML = displayList.map(p => `
+                <div class="product-card" onclick="openProduct(${p.id})">
+                    <img src="${p.image}" class="product-image" onerror="this.src='https://via.placeholder.com/300?text=No+Image'">
+                    <div class="product-info">
+                        <div class="product-title">${p.title}</div>                        <div class="product-price">${p.price} TMT</div>
+                        <div class="product-seller">${p.addedBy || 'Unknown'}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(cat, el) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            renderProducts();
+        }
+
+        function searchProducts() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const allProducts = db.products.filter(p => p.approved !== false);
+            const filtered = allProducts.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+            
+            const grid = document.getElementById('searchGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="material-icons-round">search</i><p>${t('noProducts')}</p></div>`;
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card" onclick="openProduct(${p.id})">
+                    <img src="${p.image}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-title">${p.title}</div>
+                        <div class="product-price">${p.price} TMT</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProduct(id) {
+            selectedProduct = db.products.find(p => p.id === id);
+            if (!selectedProduct) return;
+            
+            document.getElementById('pmImage').src = selectedProduct.image;
+            document.getElementById('pmTitle').textContent = selectedProduct.title;
+            document.getElementById('pmPrice').textContent = selectedProduct.price + ' TMT';
+            document.getElementById('pmDescription').textContent = selectedProduct.description || '';
+            
+            document.getElementById('pmTags').innerHTML = `
+                <span class="product-tag category">${selectedProduct.category}</span>
+                <span class="product-tag location">${selectedProduct.location || ''}</span>
+                <span class="product-tag location">${selectedProduct.phone || ''}</span>
+            `;            
+            document.getElementById('productModal').classList.add('active');
+            renderComments();
+        }
+
+        // ============================================
+        // 💬 COMMENTS
+        // ============================================
+        function renderComments() {
+            if (!selectedProduct) return;
+            
+            const list = document.getElementById('commentsList');
+            const comments = selectedProduct.comments || [];
+            
+            document.getElementById('commentsCount').textContent = comments.length;
+            
+            if (comments.length === 0) {
+                list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);">${t('noComments')}</div>`;
+                return;
+            }
+            
+            list.innerHTML = comments.map(c => `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-author">${c.author}</div>
+                        <div class="comment-time">${new Date(c.time).toLocaleString()}</div>
+                    </div>
+                    <div class="comment-text">${c.text}</div>
+                </div>
+            `).join('');
+        }
+
+        function submitComment() {
+            if (!currentUser) {
+                showToast(t('loginFirst'));
+                return;
+            }
+            
+            if (!selectedProduct) return;
+            
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            if (!selectedProduct.comments) {
+                selectedProduct.comments = [];
+            }
+            
+            selectedProduct.comments.push({                author: currentUser.name,
+                text: text,
+                time: new Date().toISOString()
+            });
+            
+            // Update in db
+            const productIndex = db.products.findIndex(p => p.id === selectedProduct.id);
+            if (productIndex !== -1) {
+                db.products[productIndex] = selectedProduct;
+                saveToStorage();
+            }
+            
+            input.value = '';
+            renderComments();
+            showToast(t('commentAdded'));
+        }
+
+        // ============================================
+        // 🛒 CART
+        // ============================================
+        function addToCartCurrent() {
+            if (!currentUser) {
+                showToast(t('loginFirst'));
+                return;
+            }
+            
+            if (!selectedProduct) return;
+            
+            db.cart.push({
+                ...selectedProduct,
+                cartId: Date.now()
+            });
+            
+            saveToStorage();
+            showToast(currentLang === 'tk' ? '✅ Sebede goşuldy!' : currentLang === 'ru' ? '✅ Добавлено в корзину!' : '✅ Added to cart!');
+            closeModal('productModal');
+        }
+
+        function renderCart() {
+            const grid = document.getElementById('cartGrid');
+            const empty = document.getElementById('cartEmpty');
+            const totalDiv = document.getElementById('cartTotal');
+            
+            if (db.cart.length === 0) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                totalDiv.style.display = 'none';
+                return;
+            }
+                        empty.style.display = 'none';
+            totalDiv.style.display = 'block';
+            
+            grid.innerHTML = db.cart.map((item, index) => `
+                <div class="product-card">
+                    <img src="${item.image}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-title">${item.title}</div>
+                        <div class="product-price">${item.price} TMT</div>
+                        <button class="btn btn-danger" style="margin-top:8px;padding:8px;font-size:12px;" onclick="removeFromCart(${index})">
+                            <i class="material-icons-round" style="font-size:16px;">delete</i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = db.cart.reduce((sum, item) => sum + parseInt(item.price || 0), 0);
+            document.getElementById('cartTotalAmount').textContent = total + ' TMT';
+        }
+
+        function removeFromCart(index) {
+            db.cart.splice(index, 1);
+            saveToStorage();
+            renderCart();
+        }
+
+        function checkout() {
+            if (db.cart.length === 0) return;
+            showToast(currentLang === 'tk' ? '️ Sargyt iberildi!' : currentLang === 'ru' ? '🛍️ Заказ отправлен!' : '🛍️ Order placed!');
+            db.cart = [];
+            saveToStorage();
+            renderCart();
+        }
+
+        // ============================================
+        // 💬 CHAT BOT
+        // ============================================
+        function sendChat() {
+            if (!currentUser) {
+                showToast(t('loginFirst'));
+                return;
+            }
+            
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            const container = document.getElementById('chatContainer');
+            const time = new Date().toLocaleTimeString();
+                        container.innerHTML += `
+                <div class="chat-message user">
+                    <div>${msg}</div>
+                    <div class="time">${time}</div>
+                </div>
+            `;
+            
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+            
+            // Bot response
+            setTimeout(() => {
+                const reply = getBotResponse(msg);
+                container.innerHTML += `
+                    <div class="chat-message bot">
+                        <div>${reply}</div>
+                        <div class="time">${new Date().toLocaleTimeString()}</div>
+                    </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+            }, 1000);
+        }
+
+        function getBotResponse(msg) {
+            const lower = msg.toLowerCase();
+            
+            if (lower.includes('salam') || lower.includes('привет') || lower.includes('hello')) {
+                return t('botGreeting');
+            } else if (lower.includes('haryt') || lower.includes('товар') || lower.includes('product')) {
+                return t('botProduct');
+            } else if (lower.includes('baha') || lower.includes('цена') || lower.includes('price')) {
+                return t('botPrice');
+            } else if (lower.includes('sag bol') || lower.includes('спасибо') || lower.includes('thank')) {
+                return t('botThanks');
+            } else {
+                return t('botDefault');
+            }
+        }
+
+        // ============================================
+        // 👤 PROFILE & ADMIN
+        // ============================================
+        function renderProfile() {
+            const container = document.getElementById('profileContent');
+            
+            if (!currentUser) {
+                container.innerHTML = `
+                    <div class="profile-header">
+                        <div class="profile-avatar" style="background:#cbd5e1;cursor:default;">
+                            <i class="material-icons-round" style="font-size:48px;color:white;">person</i>                        </div>
+                        <div class="profile-name" style="font-size:22px;">${currentLang === 'tk' ? 'Hoş Geldiňiz!' : currentLang === 'ru' ? 'Добро пожаловать!' : 'Welcome!'}</div>
+                        <div class="profile-role">${currentLang === 'tk' ? 'Dowam etmek üçin giriň' : currentLang === 'ru' ? 'Войдите для продолжения' : 'Login to continue'}</div>
+                    </div>
+                    <div style="padding:0 16px;">
+                        <button class="btn btn-primary" onclick="document.getElementById('authModal').classList.add('active')">
+                            <i class="material-icons-round">login</i> ${t('login')} / ${t('register')}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const isAdmin = currentUser.role === 'admin';
+            const avatarHtml = currentUser.avatar 
+                ? `<img src="${currentUser.avatar}" alt="">` 
+                : currentUser.name.charAt(0).toUpperCase();
+            
+            container.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar" onclick="document.getElementById('profilePicInput').click()" style="cursor:pointer;">
+                        ${avatarHtml}
+                        <div class="camera-icon">
+                            <i class="material-icons-round" style="font-size:16px;">camera_alt</i>
+                        </div>
+                    </div>
+                    <input type="file" id="profilePicInput" accept="image/*" style="display:none;" onchange="uploadProfilePicture(event)">
+                    <div class="profile-name">${currentUser.name}</div>
+                    <div class="profile-role">${isAdmin ? '👑 ' + (currentLang === 'tk' ? 'Admin' : 'Admin') : currentLang === 'tk' ? 'Ulanyjy' : currentLang === 'ru' ? 'Пользователь' : 'User'}</div>
+                    <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">${currentUser.email}</div>
+                    <div style="font-size:13px;color:var(--text-muted);">${currentUser.phone || ''}</div>
+                </div>
+                <div class="profile-menu">
+                    ${isAdmin ? `
+                    <div class="profile-menu-item admin" onclick="showPage('admin', null)">
+                        <i class="material-icons-round">admin_panel_settings</i>
+                        <span>${currentLang === 'tk' ? 'Admin Paneli' : currentLang === 'ru' ? 'Панель админа' : 'Admin Panel'}</span>
+                        <i class="material-icons-round">chevron_right</i>
+                    </div>
+                    ` : ''}
+                    <div class="profile-menu-item" onclick="showToast('${t('rules') || 'Düzgünnama'}')">
+                        <i class="material-icons-round">rule</i>
+                        <span>${currentLang === 'tk' ? 'Düzgünnama' : currentLang === 'ru' ? 'Правила' : 'Rules'}</span>
+                        <i class="material-icons-round">chevron_right</i>
+                    </div>
+                    <div class="profile-menu-item" onclick="showToast('AL-SAT TM 2024')">
+                        <i class="material-icons-round">info</i>
+                        <span>${currentLang === 'tk' ? 'Biz barada' : currentLang === 'ru' ? 'О нас' : 'About'}</span>
+                        <i class="material-icons-round">chevron_right</i>
+                    </div>                    <div class="profile-menu-item danger" onclick="logout()">
+                        <i class="material-icons-round">logout</i>
+                        <span>${currentLang === 'tk' ? 'Çykmak' : currentLang === 'ru' ? 'Выйти' : 'Logout'}</span>
+                        <i class="material-icons-round">chevron_right</i>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminPanel() {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            
+            document.getElementById('adminTotalUsers').textContent = db.users.length;
+            document.getElementById('adminTotalProducts').textContent = db.products.length;
+            
+            const pending = db.products.filter(p => !p.approved);
+            document.getElementById('adminPendingProducts').textContent = pending.length;
+            
+            const pendingList = document.getElementById('adminPendingList');
+            if (pending.length === 0) {
+                pendingList.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);">${currentLang === 'tk' ? 'Tassyklamaly haryt ýok ✅' : currentLang === 'ru' ? 'Нет товаров на модерации ✅' : 'No pending products ✅'}</div>`;
+            } else {
+                pendingList.innerHTML = pending.map(p => `
+                    <div class="admin-list-item">
+                        <div class="admin-list-info">
+                            <div class="admin-list-title">${p.title}</div>
+                            <div class="admin-list-sub">${p.price} TMT - ${p.category} - ${p.addedBy}</div>
+                        </div>
+                        <div class="admin-list-actions">
+                            <button class="btn btn-success" onclick="approveProduct(${p.id})">
+                                <i class="material-icons-round" style="font-size:16px;">check</i>
+                            </button>
+                            <button class="btn btn-danger" onclick="rejectProduct(${p.id})">
+                                <i class="material-icons-round" style="font-size:16px;">close</i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const usersList = document.getElementById('adminUsersList');
+            usersList.innerHTML = db.users.map(u => `
+                <div class="admin-list-item">
+                    <div class="admin-list-info">
+                        <div class="admin-list-title">${u.name} ${u.role === 'admin' ? '👑' : ''}</div>
+                        <div class="admin-list-sub">${u.email} | ${u.phone || 'No phone'}</div>
+                    </div>
+                </div>
+            `).join('');
+                        renderAdminBanners();
+        }
+
+        function renderAdminBanners() {
+            const list = document.getElementById('adminBannersList');
+            list.innerHTML = db.banners.map((b, i) => `
+                <div class="admin-list-item">
+                    <div class="admin-list-info">
+                        <div class="admin-list-title">${b.title}</div>
+                        <div class="admin-list-sub">#${i + 1}</div>
+                    </div>
+                    ${db.banners.length > 1 ? `<button class="btn btn-danger" onclick="deleteBanner(${i})"><i class="material-icons-round">delete</i></button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function approveProduct(id) {
+            const p = db.products.find(x => x.id === id);
+            if (p) {
+                p.approved = true;
+                saveToStorage();
+                renderAdminPanel();
+                renderProducts();
+                showToast(currentLang === 'tk' ? '✅ Tassyklandy!' : currentLang === 'ru' ? '✅ Одобрено!' : '✅ Approved!');
+            }
+        }
+
+        function rejectProduct(id) {
+            if (confirm(currentLang === 'tk' ? 'Pozmak isleýärsiňizmi?' : currentLang === 'ru' ? 'Удалить?' : 'Delete?')) {
+                db.products = db.products.filter(p => p.id !== id);
+                saveToStorage();
+                renderAdminPanel();
+                renderProducts();
+                showToast(currentLang === 'tk' ? '🗑️ Pozuldy!' : currentLang === 'ru' ? '🗑️ Удалено!' : '🗑️ Deleted!');
+            }
+        }
+
+        function deleteBanner(index) {
+            if (db.banners.length <= 1) {
+                showToast(currentLang === 'tk' ? 'Iň azyndan 1 banner galmaly!' : currentLang === 'ru' ? 'Должен остаться хотя бы 1 баннер!' : 'At least 1 banner required!');
+                return;
+            }
+            db.banners.splice(index, 1);
+            saveToStorage();
+            renderAdminBanners();
+            renderSlider();
+        }
+
+        // ============================================
+        // 🎨 UI FUNCTIONS        // ============================================
+        function showPage(pageId, navEl) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageId.charAt(0).toUpperCase() + pageId.slice(1)).classList.add('active');
+            
+            if (navEl) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                navEl.classList.add('active');
+            }
+            
+            if (pageId === 'cart') renderCart();
+            if (pageId === 'admin') renderAdminPanel();
+            if (pageId === 'chat' && currentUser) {
+                const container = document.getElementById('chatContainer');
+                if (container.children.length === 0) {
+                    container.innerHTML = `<div class="chat-message bot"><div>${t('botGreeting')}</div></div>`;
+                }
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeIcon').textContent = isDark ? 'light_mode' : 'dark_mode';
+            localStorage.setItem('alsat_theme', isDark ? 'dark' : 'light');
+        }
+
+        function renderSlider() {
+            const track = document.getElementById('sliderTrack');
+            track.innerHTML = db.banners.map(b => `
+                <div class="slide">
+                    <img src="${b.imageUrl}" alt="${b.title}">
+                    <div class="slide-overlay"><h3>${b.title}</h3></div>
+                </div>
+            `).join('');
+        }
+
+        function moveSlider(dir) {
+            if (db.banners.length === 0) return;            sliderIndex += dir;
+            if (sliderIndex >= db.banners.length) sliderIndex = 0;
+            if (sliderIndex < 0) sliderIndex = db.banners.length - 1;
+            document.getElementById('sliderTrack').style.transform = `translateX(-${sliderIndex * 100}%)`;
+        }
+
+        function updateStats() {
+            document.getElementById('statMembers').textContent = db.users.length;
+            document.getElementById('adminTotalUsers').textContent = db.users.length;
+        }
+
+        function contactSeller() {
+            if (!selectedProduct) return;
+            showToast('📞 ' + (selectedProduct.phone || 'No phone'));
+        }
+
+        // ============================================
+        // 🚀 INIT
+        // ============================================
+        window.onload = function() {
+            loadFromStorage();
+            updateClock();
+            updateOnlineUsers();
+            renderSlider();
+            renderProducts();
+            renderProfile();
+            updateStats();
+            applyTranslations();
+            
+            // Auto-slider
+            setInterval(() => moveSlider(1), 5000);
+            
+            // Check theme
+            if (localStorage.getItem('alsat_theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            }
+            
+            document.getElementById('langBtn').textContent = currentLang.toUpperCase();
+        };
+    </script>
+</body>
+</html>
